@@ -34,8 +34,8 @@ XMLデータが正しく出力されているか確認してください。
 
 サーバが返すXMLレコードの名前空間URIは、正式なURI https://github.com/JPCOAR/schema/blob/master/2.0/ と異なるものとなっています。
 
-正式なURIが指定されたレコードになっている確認するようにしてください。
-典型的には、以下のように、冒頭の ``<jpcoar>``要素内の ``xmllns:jpcoar`` 属性に当該URIが指定されているはずです：
+正式なURIが指定されたレコードになっているか確認するようにしてください。
+典型的には、以下のように冒頭の ``<jpcoar:jpcoar>``要素内の ``xmlns:jpcoar`` 属性に当該URIが指定されているはずです：
 
 ```xml
 <jpcoar:jpcoar xmlns:jpcoar="https://github.com/JPCOAR/schema/blob/master/2.0/"
@@ -47,10 +47,16 @@ XMLデータが正しく出力されているか確認してください。
 JPCOARスキーマの一部の要素では、整数値を入力することになっている要素がいくつか存在します。
 この制約を満たさない場合、このエラーとなります。
 
-具体的には、以下の項目の値はすべて整数値とすべきとなっています： [``jpcoar:numPages``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/28)（ページ数）, [``jpcoar:pageStart``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/29)（開始ページ）, [``jpcoar:pageEnd``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/30)（終了ページ）, [``jpcoar:conferenceSequence``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.2)（会議情報・回次）, [``startYear``, ``startMonth``, ``startDay``, ``endYear``, ``endMonth``, ``endDay``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.4)（会議情報・開催期間における各属性）, 
+具体的には、以下の項目の値はすべて整数値とすべきとなっています：
 
-※ただし、多くの場合、無視しても差し支えないようです。
-（あくまで非公式見解ですが…）この制約にはあまり意味が無いので、スキーマ定義を改訂したほうが良いと思います。
+* [``jpcoar:numPages``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/28)（ページ数）
+* [``jpcoar:pageStart``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/29)（開始ページ）
+* [``jpcoar:pageEnd``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/30)（終了ページ）
+* [``jpcoar:conferenceSequence``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.2)（会議情報・回次）
+* [``startYear``, ``startMonth``, ``startDay``, ``endYear``, ``endMonth``, ``endDay``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.4)（会議情報・開催期間における各属性）, 
+
+※ただし、多くの場合、無視しても差し支えないと思います。
+（あくまで個人的な意見として…）特に開始ページ・終了ページの項目については、この制約が有害と思われるため、スキーマ定義のほうを改訂したほうが良いと思います。
 
 ## <a name="soueceIdentifierVocab">収録物識別子の識別子種別に非対応の値が指定されています</a> [_soueceIdentifierVocab_]
 
@@ -62,7 +68,9 @@ JPCOARスキーマの一部の要素では、整数値を入力することに�
 
 ## <a name="xmllang_not_found">``xml:lang``属性が記載されていません</a> [_xmllang_not_found_]
 
-JPCOARにおいて、多言語の記述が可能な要素の多くでは、言語を明示的に記述しておくことが推奨されています。
+JPCOARにおいて、多言語での内容記述が可能な要素の多くで、言語を明示的に記述しておくことが推奨されています。
+
+いずれかの要素において `xml:lang` 属性が記述されていない要素が存在する場合に、この警告が表示されます。
 
 例えば、以下の要素では、言語指定が推奨されています：
 
@@ -82,13 +90,68 @@ JPCOARにおいて、多言語の記述が可能な要素の多くでは、言�
 * [jpcoar:rightsHolderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.2)（権利者名）
 * [jpcoar:subject](https://schema.irdb.nii.ac.jp/ja/schema/2.0/8)（主題）**
 * [datacite:description](https://schema.irdb.nii.ac.jp/ja/schema/2.0/9)（内容記述） **
-
-
+* [dc:publisher](https://schema.irdb.nii.ac.jp/ja/schema/2.0/10)（出版者） **
+* [jpcoar:publisherName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.1)（出版者名） **
+* [jpcoar:publisherDescription](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.2)（出版注記） **
+* [dcndl:location](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.3)（出版地） **
+* [dcterms:date](https://schema.irdb.nii.ac.jp/ja/schema/2.0/13)（日付（リテラル）） **
+* [jpcoar:relatedTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20)（関連名称） **
+* [dcterms:date](https://schema.irdb.nii.ac.jp/ja/schema/2.0/21)（時間的範囲） **
+* [jpcoar:funderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.2)（助成機関名） **
+* [jpcoar:fundingStream](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.4)（プログラム情報） **
+* [jpcoar:awardTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.6)（研究課題名） **
+* [jpcoar:sourceTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（収録物名） **
+* [dcndl:degreeName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（学位名） **
+* [jpcoar:degreeGrantorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34)（学位授与機関名） **
+* [jpcoar:conferenceName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.1)（会議名） **
+* [jpcoar:conferenceSponsor](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.3)（主催機関） **
+* [jpcoar:conferenceDate](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.4)（開催期間） **
+* [jpcoar:conferenceVenue](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.5)（開催会場） **
+* [jpcoar:conferencePlace](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.6)（開催地） **
+* [dcndl:edition](https://schema.irdb.nii.ac.jp/ja/schema/2.0/36)（版） **
+* [dcndl:volumeTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/37)（部編名） **
+* [dcterms:extent](https://schema.irdb.nii.ac.jp/ja/schema/2.0/39)（大きさ） **
+* [jpcoar:format](https://schema.irdb.nii.ac.jp/ja/schema/2.0/40)（物理的形態） **
+* [jpcoar:holdingAgentName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/41-.2)（所蔵機関名） **
+* [jpcoar:contributorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.1-.1)（提供機関名） **
+* [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.3)（タイトル（カタログ）） **
+* [datacite:description](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.4)（内容記述（カタログ）） **
+* [jpcoar:subject](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.5)（主題（カタログ）） **
+* [jpcoar:license](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.6)（ライセンス（カタログ）） **
+* [dc:rights](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.7)（権利情報） **
 
 ## <a name="xmllang_duplicated">重複した``xml:lang``属性が記述されています</a> [_xmllang_duplicated_]
 
+当該項目内容の記述言語を示す`xml:lang`が繰り返される際、同一言語の項目は1回のみしか記述できない項目に、複数回、重複した言語での記述が繰り返されています。
+
+記述言語の情報が正しいものになっているか確認する必要があります。
+
+例えば、以下の要素項目では、重複した言語指定が非推奨となっています：
+
+* [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/1)（タイトル）
+* [jpcoar:creatorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.2)（作成者姓名）
+* [jpcoar:familyName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.3)（作成者姓）
+* [jpcoar:givenName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.4)（作成者名）
+* [jpcoar:affiliationName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.2)（所属機関名）
+* [jpcoar:contributorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.2)（寄与者姓名）
+* [jpcoar:familyName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.3)（寄与者姓）
+* [jpcoar:givenName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.4)（寄与者名）
+* [jpcoar:affiliationName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.2)（所属機関名）
+* [jpcoar:relatedTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20)（関連名称） **
+* [jpcoar:funderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.2)（助成機関名） **
+* [jpcoar:awardTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.6)（研究課題名） **
+* [jpcoar:sourceTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（収録物名） **
+* [dcndl:degreeName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（学位名） **
+* [jpcoar:degreeGrantorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34)（学位授与機関名） **
+* [jpcoar:conferenceName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.1)（会議名） **
+* [jpcoar:conferenceSponsor](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.3)（主催機関） **
+* [jpcoar:conferenceVenue](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.5)（開催会場） **
+* [jpcoar:conferencePlace](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.6)（開催地） **
+* [jpcoar:holdingAgentName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/41-.2)（所蔵機関名） **
+* [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.3)（タイトル（カタログ）） **
 
 ## <a name="xmllang_nojapanese_with_yomi">``xml:lang`属性においてヨミが記述されているにも関わらず、基の日本語データが記述されていません</a> [_xmllang_nojapanese_with_yomi_]
+
 
 
 ## <a name="no_creator_in_thesis">学位論文に対するメタデータにおいて作成者の情報が記述されていません</a> [_no_creator_in_thesis_]
