@@ -150,18 +150,33 @@ JPCOARにおいて、多言語での内容記述が可能な要素の多くで�
 * [jpcoar:holdingAgentName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/41-.2)（所蔵機関名） **
 * [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.3)（タイトル（カタログ）） **
 
-## <a name="xmllang_nojapanese_with_yomi">``xml:lang`属性においてヨミが記述されているにも関わらず、基の日本語データが記述されていません</a> [_xmllang_nojapanese_with_yomi_]
+## <a name="xmllang_nojapanese_with_yomi">`xml:lang`属性においてヨミが記述されているにも関わらず、基の日本語データが記述されていません</a> [_xmllang_nojapanese_with_yomi_]
 
+`xml:lang`属性において `ja-Latn`（ヨミ・ローマ字表記）か `ja-Kana`（ヨミ・カナ表記）のいずれかが存在するにも関わらず、 `ja` （日本語表記）をもつ内容が存在しないときにでるエラーです。
 
+値として`ja`（日本語表記）をもつ要素が追加されているか確認してください。
 
 ## <a name="no_creator_in_thesis">学位論文に対するメタデータにおいて作成者の情報が記述されていません</a> [_no_creator_in_thesis_]
 
+[`dc:type`](https://schema.irdb.nii.ac.jp/ja/schema/2.0/15)（資源タイプ）として「学位論文」（博士論文、修士論文、学士論文のいずれか）を登録した際に、[`jpcoar:creator`](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3)（作成者）内容が登録されていない場合に出るエラーです。
+
+作成者情報が正しく入力されているか確認してください。
+
 ## <a name="nameidentifier_content_is_uri">名称識別子の記述がURI形式で行われています</a> [_nameidentifier_content_is_uri_]
 
+原則として、[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の内容には URI 表記を用いないこととなっています。
+
+URI表記は `nameIdentifierURI` 属性のほうに出力することが予定されています。たとえば、ORCID識別子の場合、以下のような出力が想定されています：
+
+```xml
+<jpcoar:nameIdentifier nameIdentifierScheme="ORCID" nameIdentifierURI="https://orcid.org/0000-0001-0002-0003">0000-0001-0002-0003</jpcoar:nameIdentifier>
+```
 
 ## <a name="nameIdentifierScheme_obsolete">名称識別子の記述スキームに非推奨の値が記述されています</a> [_nameIdentifierScheme_obsolete_]
 
-NRID", "kakenhi", "GRID
+NRID
+kakenhi
+GRID
 
 ## <a name="nameIdentifier_mismatch">名称識別子の値の形式に誤りがあります</a> [_nameIdentifier_mismatch_]
 
