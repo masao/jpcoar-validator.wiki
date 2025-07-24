@@ -66,6 +66,8 @@ JPCOARスキーマの一部の要素では、整数値を入力することに�
 
 [``jpcoar:fundingReference``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23)（助成情報）を記載する際は、[``jpcoar:funderName``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.2)（助成機関名）の記述が必須となっていますが、メタデータ内にこの機関名の記述が見当たりません。
 
+助成機関名称が記述され、出力されているか確認してください。
+
 ## <a name="xmllang_not_found">``xml:lang``属性が記載されていません</a> [_xmllang_not_found_]
 
 JPCOARにおいて、多言語での内容記述が可能な要素の多くで、言語を明示的に記述しておくことが推奨されています。
@@ -86,39 +88,39 @@ JPCOARにおいて、多言語での内容記述が可能な要素の多くで�
 * [jpcoar:givenName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.4)（寄与者名）
 * [jpcoar:contributorAlternative](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.5)（寄与者別名）
 * [jpcoar:affiliationName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.2)（所属機関名）
-* [dc:rights](https://schema.irdb.nii.ac.jp/ja/schema/2.0/6)（権利情報） **
+* [dc:rights](https://schema.irdb.nii.ac.jp/ja/schema/2.0/6)（権利情報）
 * [jpcoar:rightsHolderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.2)（権利者名）
-* [jpcoar:subject](https://schema.irdb.nii.ac.jp/ja/schema/2.0/8)（主題）**
-* [datacite:description](https://schema.irdb.nii.ac.jp/ja/schema/2.0/9)（内容記述） **
-* [dc:publisher](https://schema.irdb.nii.ac.jp/ja/schema/2.0/10)（出版者） **
-* [jpcoar:publisherName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.1)（出版者名） **
-* [jpcoar:publisherDescription](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.2)（出版注記） **
-* [dcndl:location](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.3)（出版地） **
-* [dcterms:date](https://schema.irdb.nii.ac.jp/ja/schema/2.0/13)（日付（リテラル）） **
-* [jpcoar:relatedTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20)（関連名称） **
-* [dcterms:date](https://schema.irdb.nii.ac.jp/ja/schema/2.0/21)（時間的範囲） **
-* [jpcoar:funderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.2)（助成機関名） **
-* [jpcoar:fundingStream](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.4)（プログラム情報） **
-* [jpcoar:awardTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.6)（研究課題名） **
-* [jpcoar:sourceTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（収録物名） **
-* [dcndl:degreeName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（学位名） **
-* [jpcoar:degreeGrantorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34)（学位授与機関名） **
-* [jpcoar:conferenceName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.1)（会議名） **
-* [jpcoar:conferenceSponsor](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.3)（主催機関） **
-* [jpcoar:conferenceDate](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.4)（開催期間） **
-* [jpcoar:conferenceVenue](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.5)（開催会場） **
-* [jpcoar:conferencePlace](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.6)（開催地） **
-* [dcndl:edition](https://schema.irdb.nii.ac.jp/ja/schema/2.0/36)（版） **
-* [dcndl:volumeTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/37)（部編名） **
-* [dcterms:extent](https://schema.irdb.nii.ac.jp/ja/schema/2.0/39)（大きさ） **
-* [jpcoar:format](https://schema.irdb.nii.ac.jp/ja/schema/2.0/40)（物理的形態） **
-* [jpcoar:holdingAgentName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/41-.2)（所蔵機関名） **
-* [jpcoar:contributorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.1-.1)（提供機関名） **
-* [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.3)（タイトル（カタログ）） **
-* [datacite:description](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.4)（内容記述（カタログ）） **
-* [jpcoar:subject](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.5)（主題（カタログ）） **
-* [jpcoar:license](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.6)（ライセンス（カタログ）） **
-* [dc:rights](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.7)（権利情報） **
+* [jpcoar:subject](https://schema.irdb.nii.ac.jp/ja/schema/2.0/8)（主題）
+* [datacite:description](https://schema.irdb.nii.ac.jp/ja/schema/2.0/9)（内容記述）
+* [dc:publisher](https://schema.irdb.nii.ac.jp/ja/schema/2.0/10)（出版者）
+* [jpcoar:publisherName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.1)（出版者名）
+* [jpcoar:publisherDescription](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.2)（出版注記）
+* [dcndl:location](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.3)（出版地）
+* [dcterms:date](https://schema.irdb.nii.ac.jp/ja/schema/2.0/13)（日付（リテラル））
+* [jpcoar:relatedTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20-.2)（関連名称）
+* [dcterms:date](https://schema.irdb.nii.ac.jp/ja/schema/2.0/21)（時間的範囲）
+* [jpcoar:funderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.2)（助成機関名）
+* [jpcoar:fundingStream](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.4)（プログラム情報）
+* [jpcoar:awardTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.6)（研究課題名）
+* [jpcoar:sourceTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（収録物名）
+* [dcndl:degreeName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/32)（学位名）
+* [jpcoar:degreeGrantorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34)（学位授与機関名）
+* [jpcoar:conferenceName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.1)（会議名）
+* [jpcoar:conferenceSponsor](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.3)（主催機関）
+* [jpcoar:conferenceDate](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.4)（開催期間）
+* [jpcoar:conferenceVenue](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.5)（開催会場）
+* [jpcoar:conferencePlace](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.6)（開催地）
+* [dcndl:edition](https://schema.irdb.nii.ac.jp/ja/schema/2.0/36)（版） 
+* [dcndl:volumeTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/37)（部編名）
+* [dcterms:extent](https://schema.irdb.nii.ac.jp/ja/schema/2.0/39)（大きさ）
+* [jpcoar:format](https://schema.irdb.nii.ac.jp/ja/schema/2.0/40)（物理的形態）
+* [jpcoar:holdingAgentName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/41-.2)（所蔵機関名）
+* [jpcoar:contributorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.1-.1)（提供機関名）
+* [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.3)（タイトル（カタログ））
+* [datacite:description](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.4)（内容記述（カタログ））
+* [jpcoar:subject](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.5)（主題（カタログ））
+* [jpcoar:license](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.6)（ライセンス（カタログ））
+* [dc:rights](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.7)（権利情報）
 
 ## <a name="xmllang_duplicated">重複した``xml:lang``属性が記述されています</a> [_xmllang_duplicated_]
 
