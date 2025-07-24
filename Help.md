@@ -256,9 +256,17 @@ URI表記は `nameIdentifierURI` 属性のほうに出力することが予定�
 
 ## <a name="identifier_type_mismatch">識別子の形式に誤りがあります</a> [_identifier_type_mismatch_]
 
-[jpcoar:identifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/18)（識別子）や [jpcoar:sourceIdentifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/24)（収録物識別子）、[jpcoar:relatedIdentifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20-.1)（関連識別子）において記述された識別子
+[jpcoar:identifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/18)（識別子）や [jpcoar:sourceIdentifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/24)（収録物識別子）、[jpcoar:relatedIdentifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20-.1)（関連識別子）などにおいて記述された識別子は、一定の形式での記述が必要です。
+この警告は、その形式記述に誤りが含まれた場合に出力されます。
+
+たとえば、識別子の種類が`DOI`であれば `https://doi.org/10.` から始まるURI文字列ですし、`HDL`（Handle）であれば `http://hdl.handle.net/` から始まるURI文字列となります。
+
+また、[jpcoar:identifierRegistration](https://schema.irdb.nii.ac.jp/ja/schema/2.0/19)（ID登録）要素における場合は、{prefix}/{suffix} という形式になります。
+たとえば、 `10.18926/AMO/54590` といった文字列形式になっているかを確認してください。
 
 ## <a name="identifier_type_pmid">識別子として「PMID」は現在のところ非対応です</a> [_identifier_type_pmid_]
+
+
 
 ## <a name="identifier_registration_doi_mismatch">DOI登録に記述したDOIがメタデータ識別子として記述されていません</a>
 
