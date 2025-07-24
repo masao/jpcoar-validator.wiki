@@ -164,7 +164,7 @@ JPCOARにおいて、多言語での内容記述が可能な要素の多くで�
 
 ## <a name="nameidentifier_content_is_uri">名称識別子の記述がURI形式で行われています</a> [_nameidentifier_content_is_uri_]
 
-原則として、[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の内容には URI 表記を用いないこととなっています。
+原則として、[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の内容には URI 表記を用いないこととなっています（所属機関識別子の `ROR` を除く）。
 
 URI表記は `nameIdentifierURI` 属性のほうに出力することが予定されています。たとえば、ORCID識別子の場合、以下のような出力が想定されています：
 
@@ -174,42 +174,89 @@ URI表記は `nameIdentifierURI` 属性のほうに出力することが予定�
 
 ## <a name="nameIdentifierScheme_obsolete">名称識別子の記述スキームに非推奨の値が記述されています</a> [_nameIdentifierScheme_obsolete_]
 
-NRID
-kakenhi
-GRID
+原則として、[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素における `nameIdentifierScheme` に指定できる値のうち、以下の値は非推奨になっています。
+
+* [作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)・[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)・[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1):
+  * `NRID` → `e-Rad_Researcher`へ統合
+  * `kakenhi` → `e-Rad_Researcher`へ統合
+* [所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)・[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1):
+  * `GRID` → `ROR`へ統合
+  * `kakenhi` → `ROR`を利用
 
 ## <a name="nameIdentifier_mismatch">名称識別子の値の形式に誤りがあります</a> [_nameIdentifier_mismatch_]
 
+[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の値が所定の様式を満たしていません。
+
+たとえば、`e-Rad_Researcher`は8桁の数字列、`ORCID`は16桁の数値列（含むチェック）をハイフン文字で連結した値などといった形式を満たす必要があります。
+余分な空白が付いていないかなども含めて、正確に文字列の形式を確認する必要があります。
 
 ## <a name="nameIdentifierURI_mismatch">名称識別子のURIの形式に誤りがあります</a> [_nameIdentifierURI_mismatch_]
 
+[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の属性 `nameIdentifierURI` に記述された値が所定の形式を満たしていません。
 
+たとえば、`ORCID`識別子の場合は https://orcid.org/ に続けて16桁の英数字列をハイフンでつないだURI、`ISNI`識別子の場合は https://isni.org/isni/ に続けて16桁の英数字列をくわえたURIを指定するなど、所定の形式になっているか確認してください。
 
 ## <a name="no_comma_creator">姓名の記述の際に姓名を区切るカンマが記述されていません</a> [_no_comma_creator_]
 
+個人名称を記述する [jpcoar:creatorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.2)（作成者姓名）、[jpcoar:contributorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.2)（寄与者姓名）、[jpcoar:rightsHolderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.2)（権利者名）などの要素の値においては、姓名を区別するため、姓と名を `, `（半角カンマ＋半角スペース）で区切ることが推奨されています。
+この要件を満たしていないためにでる警告です。
+
+なお、個人名と機関名称とを区別する属性 `nameType="Organizational"` が指定されている場合は、この警告は表示しませんが、それ以外の団体名に対しても警告が表示される場合があります。
 
 ## <a name="yomi_not_needed">姓・名の要素にヨミの情報が記述されています</a> [_yomi_not_needed_]
 
+著者や訳者の姓と名を記載する要素 `jpcoar:familyName` および `jpcoar:givenName` 要素において、カナもしくはローマ字によるヨミ情報が記述されている場合にでる警告です。
+
+[作成者姓](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.3), [作成者名](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.4), [寄与者姓](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.3), [寄与者名](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.4)においては、日本語のヨミは記述しないこととなっています。
 
 ## <a name="contributor_type_not_found">寄与者の種類が記述されていません</a> [_contributor_type_not_found_]
 
+寄与者を表現する `jpcoar:contributor`要素の属性 `contributorType` が記載されていないことに関する警告です。
+
+この属性には、寄与者の種類を示す適切な値を統制語のなかから選択する（もし適切なものが無ければ`Other`を記述する）ことが推奨されています。
 
 ## <a name="access_rights_without_rdf_resouce">アクセス権の種類を示すURIが記述されていません</a> [_access_rights_without_rdf_resouce_]
 
+アクセス権を表現する `dcterms:accessRights` 要素において、その種類を示す属性 `rdf:resource` には、その内容に応じて以下のいずれかのURIを入力する必要があります：
+
+* http://purl.org/coar/access_right/c_f1cf (embargoed access)
+* http://purl.org/coar/access_right/c_14cb (metadata only access)
+* http://purl.org/coar/access_right/c_abf2 (open access)
+* http://purl.org/coar/access_right/c_16ec (restricted access)
 
 ## <a name="embargoed_access_no_available_date">エンバーゴ付きアクセス権のメタデータにおいて利用可能日が記述されていません</a> [_embargoed_access_no_available_date_]
 
+アクセス権を表現する `dcterms:accessRights` 要素の値が `embargoed access` である場合には、[datacite:date](https://schema.irdb.nii.ac.jp/ja/schema/2.0/12)（日付）要素に属性値 `dateType="Available"` （利用開始日）を指定した日付を記述する必要があります。
+
 ## <a name="publisher_name_not_found">出版者情報が記載されているにもかかわらず、出版者名が記述されていません</a> [_publisher_name_not_found_]
+
+出版者情報を表現する [jpcoar:publisher](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11)（出版者情報）要素があるにも関わらず、[jpcoar:publisherName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.1)（出版者名）要素が存在しない場合にでる警告です。
+
+[jpcoar:publisherDescription](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.2)（出版者注記）、[dcndl:location](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.3)（出版地）、[dcndl:publicationPlace](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.4)（出版地（国名コード））を記入する場合は、本項目を入力することが推奨されています。
 
 ## <a name="format_iso3166_1">出版地（国名コード）がISO 3166-1 alpha-3形式になっていません</a> [_format_iso3166_1_]
 
+[dcndl:publicationPlace](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.4)（出版地（国名コード））の値がISO 3166-1 alpha-3形式となっていません。
+この国名コード以外の記述は [dcndl:location](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.3)（出版地） 要素として表現することとなっています。
+
+[ISO 3166-1 alpha-3]https://ja.wikipedia.org/wiki/ISO_3166-1)は原則、3桁の英大文字です。例えば、`JPN`, `USA`, `GBR`などといった形式になっているか確認してください。
 
 ## <a name="format_version">バージョン情報の記述形式が正しくありません</a> [_format_version_]
 
-## <a name="coar_version_type_mismatch">出版バージョンの記載に誤りがあります</a> [_coar_version_type_mismatch_]
+コンテンツ内容の[バージョン情報](https://schema.irdb.nii.ac.jp/ja/schema/2.0/16)やファイルの[バージョン情報](https://schema.irdb.nii.ac.jp/ja/schema/2.0/43-.5)を表現する `jpcoar:version` 要素の値がバージョン番号を表現する数字列となっていません。
+
+この要素の値は、たとえば `10.3.2` といった数字列とピリオドから構成されるバージョン番号を表現する文字列であることが推奨されています。
+`version 2.3`といった表現は非推奨です。
+
+## <a name="coar_version_type_mismatch">出版タイプの記述に誤りがあります</a> [_coar_version_type_mismatch_]
+
+[oaire:version](https://schema.irdb.nii.ac.jp/ja/schema/2.0/17)（出版タイプ）要素の値、もしくは、`rdf:resource`属性のURI値が正しく指定されていない場合にでる警告です。
+
+[出版タイプ](https://schema.irdb.nii.ac.jp/ja/schema/2.0/17)要素の値は統制語彙なので、これらに該当するものが記述されているか確認してください。
 
 ## <a name="identifier_type_mismatch">識別子の形式に誤りがあります</a> [_identifier_type_mismatch_]
 
+[jpcoar:identifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/18)（識別子）や [jpcoar:sourceIdentifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/24)（収録物識別子）、[jpcoar:relatedIdentifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20-.1)（関連識別子）において記述された識別子
 
 ## <a name="identifier_type_pmid">識別子として「PMID」は現在のところ非対応です</a> [_identifier_type_pmid_]
 
