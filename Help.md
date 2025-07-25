@@ -55,9 +55,6 @@ JPCOARスキーマの一部の要素では、整数値を入力することに�
 * [``jpcoar:conferenceSequence``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.2)（会議情報・回次）
 * [``startYear``, ``startMonth``, ``startDay``, ``endYear``, ``endMonth``, ``endDay``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.4)（会議情報・開催期間における各属性）, 
 
-※ただし、多くの場合、無視しても差し支えないと思います。
-（あくまで個人的な意見として…）特に開始ページ・終了ページの項目については、この制約が有害と思われるため、スキーマ定義のほうを改訂したほうが良いと思います。
-
 ## <a name="soueceIdentifierVocab">収録物識別子の識別子種別に非対応の値が指定されています</a> [_soueceIdentifierVocab_]
 
 [``jpcoar:sourceIdentifier``](https://schema.irdb.nii.ac.jp/ja/schema/2.0/24)要素（収録物識別子）の種類を示す ``identifierType`` 属性に指定できる値は以下の4つのみが許可されています： `PISSN`, `EISSN`, `ISSN`, `NCID`
