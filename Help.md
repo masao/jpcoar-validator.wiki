@@ -174,7 +174,8 @@ JPCOARにおいて、多言語での内容記述が可能な要素の多くで�
 
 原則として、[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の内容には URI 表記を用いないこととなっています（所属機関識別子の `ROR` を除く）。
 
-URI表記は `nameIdentifierURI` 属性のほうに出力することが予定されています。たとえば、ORCID識別子の場合、以下のような出力が想定されています：
+URI表記は `nameIdentifierURI` 属性に出力することが予定されています。
+たとえば、ORCID識別子の場合、以下のように、要素内容は「0000-0001-0002-0003」を、nameIdentifierURI属性は「https://orcid.org/0000-0001-0002-0003」といった出力が想定されています：
 
 ```xml
 <jpcoar:nameIdentifier nameIdentifierScheme="ORCID" nameIdentifierURI="https://orcid.org/0000-0001-0002-0003">0000-0001-0002-0003</jpcoar:nameIdentifier>
