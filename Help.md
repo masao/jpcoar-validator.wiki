@@ -136,24 +136,33 @@ JPCOARにおいて、多言語での内容記述が可能な要素の多くで�
 * [jpcoar:familyName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.3)（寄与者姓）
 * [jpcoar:givenName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.4)（寄与者名）
 * [jpcoar:affiliationName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.2)（所属機関名）
-* [jpcoar:relatedTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20)（関連名称） **
-* [jpcoar:funderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.2)（助成機関名） **
-* [jpcoar:awardTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.6)（研究課題名） **
-* [jpcoar:sourceTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（収録物名） **
-* [dcndl:degreeName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（学位名） **
-* [jpcoar:degreeGrantorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34)（学位授与機関名） **
-* [jpcoar:conferenceName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.1)（会議名） **
-* [jpcoar:conferenceSponsor](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.3)（主催機関） **
-* [jpcoar:conferenceVenue](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.5)（開催会場） **
-* [jpcoar:conferencePlace](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.6)（開催地） **
-* [jpcoar:holdingAgentName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/41-.2)（所蔵機関名） **
-* [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.3)（タイトル（カタログ）） **
+* [jpcoar:relatedTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20)（関連名称）
+* [jpcoar:funderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.2)（助成機関名）
+* [jpcoar:awardTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.6)（研究課題名）
+* [jpcoar:sourceTitle](https://schema.irdb.nii.ac.jp/ja/schema/2.0/25)（収録物名）
+* [dcndl:degreeName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/32)（学位名）
+* [jpcoar:degreeGrantorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34)（学位授与機関名）
+* [jpcoar:conferenceName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.1)（会議名）
+* [jpcoar:conferenceSponsor](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.3)（主催機関）
+* [jpcoar:conferenceVenue](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.5)（開催会場）
+* [jpcoar:conferencePlace](https://schema.irdb.nii.ac.jp/ja/schema/2.0/35-.6)（開催地）
+* [jpcoar:holdingAgentName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/41-.2)（所蔵機関名）
+* [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.3)（タイトル（カタログ））
 
 ## <a name="xmllang_nojapanese_with_yomi">`xml:lang`属性においてヨミが記述されているにも関わらず、基の日本語データが記述されていません</a> [_xmllang_nojapanese_with_yomi_]
 
 `xml:lang`属性において `ja-Latn`（ヨミ・ローマ字表記）か `ja-Kana`（ヨミ・カナ表記）のいずれかが存在するにも関わらず、 `ja` （日本語表記）をもつ内容が存在しないときにでるエラーです。
+`ja`（日本語表記）をもつ要素が追加されているか確認してください。
 
-値として`ja`（日本語表記）をもつ要素が追加されているか確認してください。
+例えば、以下の要素項目では、ヨミ項目がある場合には日本語表記（`ja`）の要素があることが必要です：
+
+* [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/1)（タイトル）
+* [jpcoar:creatorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.2)（作成者姓名）
+* [jpcoar:creatorAlternative](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.5)（作成者別名）
+* [jpcoar:contributorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.2)（寄与者姓名）
+* [jpcoar:contributorAlternative](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.5)（寄与者別名）
+* [jpcoar:rightsHolderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.2)（権利者名）
+* [dc:title](https://schema.irdb.nii.ac.jp/ja/schema/2.0/44-.3)（タイトル（カタログ））
 
 ## <a name="no_creator_in_thesis">学位論文に対するメタデータにおいて作成者の情報が記述されていません</a> [_no_creator_in_thesis_]
 
