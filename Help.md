@@ -373,15 +373,25 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 
 ## <a name="original_language_format">原文の言語の記述形式に誤りがあります</a> [_original_language_format_]
 
+[dcndl:originalLanguage](https://schema.irdb.nii.ac.jp/ja/schema/2.0/38)（原文の言語）要素は、ISO-639-3 言語コードにより記述することが推奨されています。
+
+`eng` や `jpn` といった3桁英数字以外での記述がされている場合に、この警告が表示されます。
 
 ## <a name="objectype_not_found">本文URLの種類を示すobjectTypeが記述されていません</a> [_objectype_not_found_]
 
+[jpcoar:URI](https://schema.irdb.nii.ac.jp/ja/schema/2.0/43-.1)（本文URI）を記述する際は、その本文の種類を示す属性`objectType`をあわせて記述することが推奨されています。
+
+この属性`objectType`が記述されていない場合に、この警告がでます。
+
 ## <a name="mimetype_format">ファイルフォーマットの記述形式に誤りがあります</a> [_mimetype_format_]
 
+[jpcoar:mimeType](https://schema.irdb.nii.ac.jp/ja/schema/2.0/43-.2)（ファイルフォーマット）要素を記述する際は、IANA に登録されている MIME メディアタイプから選択して記述することが推奨されています。
+
+`application/pdf`や`text/plain`などのMIMEメディアタイプの形式に即していない値が記述されている場合に、この警告がでます。
 
 ## <a name="extent_format">ファイルサイズの情報にアラビア数字が含まれていません</a> [_extent_format_]
 
+[jpcoar:extent](https://schema.irdb.nii.ac.jp/ja/schema/2.0/43-.3)（サイズ）要素は、数値はアラビア数字を半角で記入することが推奨されています。
 
- 
-
+半角英数字列を含まない記述がある場合に、念のため、この警告をだしています。
 
