@@ -183,7 +183,7 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 
 ## <a name="nameIdentifierScheme_obsolete">名称識別子の記述スキームに非推奨の値が記述されています</a> [_nameIdentifierScheme_obsolete_]
 
-原則として、[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素における `nameIdentifierScheme` に指定できる値のうち、以下の値は非推奨になっています。
+原則として、[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)などで使われている`jpcoar:nameIdentifier`要素における `nameIdentifierScheme` に指定できる値のうち、以下の値は非推奨になっています。
 
 * [作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)・[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)・[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1):
   * `NRID` → `e-Rad_Researcher`へ統合
@@ -191,6 +191,8 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 * [所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)・[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1):
   * `GRID` → `ROR`へ統合
   * `kakenhi` → `ROR`を利用
+
+## <a name="degreeGrantor_nameIdentifierScheme_no_kakenhi"></a>
 
 ## <a name="nameIdentifier_mismatch">名称識別子の値の形式に誤りがあります</a> [_nameIdentifier_mismatch_]
 
@@ -299,6 +301,11 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 ## <a name="degree_name_english">学位名の英語名が記述されていません</a> [_degree_name_english_]
 
 ## <a name="degree_grantor_kakenhi_missing">学位授与機関の情報に科研費機関番号が記述されていません</a> [_degree_grantor_kakenhi_missing_]
+
+[学位授与機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)の`nameIdentifierScheme`属性に `kakenhi` 以外の値が指定されています。
+
+学位授与機関識別子には、「科研費機関番号」以外を指定することはできません。
+特に、学位規則改正（2013年4月1日）以降に授与された博士論文には、学位授与機関の科研費機関番号の記入が必須となっています。
 
 ## <a name="original_language_format">原文の言語の記述形式に誤りがあります</a> [_original_language_format_]
 
