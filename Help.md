@@ -272,7 +272,7 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 [dcndl:publicationPlace](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.4)（出版地（国名コード））の値がISO 3166-1 alpha-3形式となっていません。
 この国名コード以外の記述は [dcndl:location](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.3)（出版地） 要素として表現することとなっています。
 
-[ISO 3166-1 alpha-3]https://ja.wikipedia.org/wiki/ISO_3166-1)は原則、3桁の英大文字です。例えば、`JPN`, `USA`, `GBR`などといった形式になっているか確認してください。
+[ISO 3166-1 alpha-3](https://ja.wikipedia.org/wiki/ISO_3166-1)は原則、3桁の英大文字です。例えば、`JPN`, `USA`, `GBR`などといった形式になっているか確認してください。
 
 ## <a name="format_version">バージョン情報の記述形式が正しくありません</a> [_format_version_]
 
