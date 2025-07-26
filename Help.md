@@ -226,7 +226,7 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 
 この属性には、寄与者の種類を示す適切な値を統制語のなかから選択する（もし適切なものが無ければ`Other`を記述する）ことが推奨されています。
 
-## <a name="access_rights_without_rdf_resouce">アクセス権の種類を示すURIが記述されていません</a> [_access_rights_without_rdf_resouce_]
+## <a name="access_rights_without_rdf_resource">アクセス権の種類を示すURIが記述されていません</a> [_access_rights_without_rdf_resource_]
 
 アクセス権を表現する `dcterms:accessRights` 要素において、その種類を示す属性 `rdf:resource` には、その内容に応じて以下のいずれかのURIを入力する必要があります：
 
@@ -234,6 +234,28 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 * http://purl.org/coar/access_right/c_14cb (metadata only access)
 * http://purl.org/coar/access_right/c_abf2 (open access)
 * http://purl.org/coar/access_right/c_16ec (restricted access)
+
+## <a name="access_rights_wrong_uri">アクセス権の種類を示すURIに誤りがあります</a> [_access_rights_wrong_uri_]
+
+アクセス権を表現する `dcterms:accessRights` 要素において、その種類を示す属性 `rdf:resource` には、その内容に応じて以下のいずれかのURIを入力する必要があります：
+
+* http://purl.org/coar/access_right/c_f1cf (embargoed access)
+* http://purl.org/coar/access_right/c_14cb (metadata only access)
+* http://purl.org/coar/access_right/c_abf2 (open access)
+* http://purl.org/coar/access_right/c_16ec (restricted access)
+
+誤ったURIが出力されている場合、このエラーがでます。
+
+## <a name="access_rights_mismatch">アクセス権の種類を示すURIに誤りがあります</a> [_access_rights_mismatch_]
+
+アクセス権を表現する `dcterms:accessRights` 要素において、その種類を示す属性 `rdf:resource` には、その内容に応じて以下のいずれかのURIを入力し、要素の値にはその意味を表現する文字列を記述する必要があります：
+
+* http://purl.org/coar/access_right/c_f1cf (embargoed access)
+* http://purl.org/coar/access_right/c_14cb (metadata only access)
+* http://purl.org/coar/access_right/c_abf2 (open access)
+* http://purl.org/coar/access_right/c_16ec (restricted access)
+
+このURIと文字列のペアに誤りがある場合、このエラーがでます。
 
 ## <a name="embargoed_access_no_available_date">エンバーゴ付きアクセス権のメタデータにおいて利用可能日が記述されていません</a> [_embargoed_access_no_available_date_]
 
