@@ -299,23 +299,59 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 
 ## <a name="identifier_type_pmid">識別子として「PMID」は現在のところ非対応です</a> [_identifier_type_pmid_]
 
+[jpcoar:identifierRegistration](https://schema.irdb.nii.ac.jp/ja/schema/2.0/19)（ID登録）要素の属性 `identifierTpe` への値 `PMID` の指定は現在、非対応となっています。
 
+`JaLC`, `Crossref`, `DataCite`のいずれかを指定していることを確認してください。
 
 ## <a name="identifier_registration_doi_mismatch">DOI登録に記述したDOIがメタデータ識別子として記述されていません</a>
 
+[jpcoar:identifierRegistration](https://schema.irdb.nii.ac.jp/ja/schema/2.0/19)（ID登録）要素で、当該メタデータに対して登録したDOI識別子は、[jpcoar:identifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/18)（識別子）においても記述することが推奨されています。
+
+[jpcoar:identifierRegistration](https://schema.irdb.nii.ac.jp/ja/schema/2.0/19)（ID登録）要素では[jpcoar:identifier]は `{prefix}/{suffix}`形式で、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/18)（識別子）要素では`https://doi.org/{prefix}/{suffix}`のURI形式で記述する必要があるなど、記述すべき形式が異なる点にも留意してください。
 
 ## <a name="identifier_type_obsolete">非推奨の識別子が記述されています</a> [_identifier_type_obsolete_]
 
+[jpcoar:relatedIdentifeir](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20-.1)（関連識別子）や
+[jpcoar:funderIdentifier](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.1)（助成機関識別子）、
+[jpcoar:sourceIdentifeir](https://schema.irdb.nii.ac.jp/ja/schema/2.0/24)（収録物識別子）の属性 `identifierType` において、非推奨となっている識別子が指定されています。
+
+[関連識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20-.1)では `ISSN`, `NAID` の2種類が非推奨です。前者は `PISSN`または`EISSN`の使用が推奨され、後者は `CRID`での記述に置き換えることが推奨されます。
+
+[収録物識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/24)でも、`ISSN`の使用が非推奨で、`PISSN`または`EISSN`の使用が推奨されています。
+
+[助成機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.1)では、`GRID`の使用が非推奨です。`ROR`に置き換えることが推奨されています。
+
+## <a name="vor_relation_not_found">関連情報に出版者版の情報が記述されていません</a> [_vor_relation_not_found_]
+
+「出版社版」以外の情報が掲載されているにもかかわらず、出版社版への関連情報が記述されていない場合にでる警告です。
+
+[oaire:version](https://schema.irdb.nii.ac.jp/ja/schema/2.0/17)において `VoR` 等の「出版社版」以外の情報を登録した場合、[jpcoar:relation](https://schema.irdb.nii.ac.jp/ja/schema/2.0/20)（関連情報）要素において、`relationType="isVersionOf"` 属性付きで、出版社版への情報を記述することが推奨されています。
 
 ## <a name="award_number_format_error">研究課題番号の記述形式が推奨形式と異なります</a> [_award_number_format_error_]
 
+[jpcoar:awardNumber](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.5)（研究課題番号）の記述における番号形式が `JGN` で期待されている書式と異なります。
+原則、`JGN`に基づく研究課題番号は `JP1234567890` のような `JP`から始まる英数字文字列になります。
 
 ## <a name="award_number_type_not_supported">研究課題番号の種別に非推奨の値が記述されています</a> [_award_number_type_not_supported_]
 
+[jpcoar:awardNumber](https://schema.irdb.nii.ac.jp/ja/schema/2.0/23-.5)（研究課題番号）要素の種類を示す属性 `awardNumberType` に非対応の値が記述されています。
+この属性の値には `JGN` (Japan Grant Number) 以外は対応していません。
+
 ## <a name="volume_unnecessary_chars">巻号情報に不要な語句が含まれています</a> [_volume_unnecessary_chars_]
+
+[jpcoar:volume](https://schema.irdb.nii.ac.jp/ja/schema/2.0/26)（巻）および [jpcoar:issue](https://schema.irdb.nii.ac.jp/ja/schema/2.0/27)（号）の要素には、巻号の情報を可能な範囲でアラビア数字に置き換えて記述することが推奨されています。
+
+「2002号」や「Vol.18」のように、余計な文字列を付加して記述している場合に、この警告がでます。
 
 ## <a name="dissertation_details_not_found">学位論文に必要な詳細情報の一部が記述されていません</a> [_dissertation_details_not_found_]
 
+博士学位論文を掲載する際は、
+[jpcoar:dissertationNumber](https://schema.irdb.nii.ac.jp/ja/schema/2.0/31)（学位授与番号）,
+[jpcoar:degreeName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/32)（学位名）,
+[jpcoar:dateGranted](https://schema.irdb.nii.ac.jp/ja/schema/2.0/33)（学位授与年月日）,
+[jpcoar:degreeGrantor](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34)（学位授与機関）の情報を漏れなく記述することが推奨されています。
+
+特に、学位規則改正（2013年4月1日）以降に授与された博士論文を登録する場合は必須となっています。
 
 ## <a name="dissertation_number_format">学位授与番号の記述形式が異なります</a> [_dissertation_number_format_]
 
