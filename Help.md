@@ -355,8 +355,14 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 
 ## <a name="dissertation_number_format">学位授与番号の記述形式が異なります</a> [_dissertation_number_format_]
 
+博士学位論文を掲載する際は、[dcndl:dissertationNumber](https://schema.irdb.nii.ac.jp/ja/schema/2.0/31)（学位授与番号）の値は「甲第5384号」のような形式で記述することが推奨されています。
+この形式にあわない場合にでる警告です。
 
 ## <a name="degree_name_english">学位名の英語名が記述されていません</a> [_degree_name_english_]
+
+博士学位論文を掲載する際は、[dcndl:degreeName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/32)（学位名）の値は「博士（工学）」のような日本語表記にくわえて、国際流通に鑑みて、英語名称（`xml:lang="en"`属性を付ける）を記述することが推奨されています。
+
+英語名称が記述されていない場合にでる警告です。
 
 ## <a name="degree_grantor_kakenhi_missing">学位授与機関の情報に科研費機関番号が記述されていません</a> [_degree_grantor_kakenhi_missing_]
 
