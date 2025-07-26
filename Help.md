@@ -178,7 +178,9 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 たとえば、ORCID識別子の場合、以下のように、要素内容は「0000-0001-0002-0003」を、nameIdentifierURI属性は「https://orcid.org/0000-0001-0002-0003」といった出力が想定されています：
 
 ```xml
-<jpcoar:nameIdentifier nameIdentifierScheme="ORCID" nameIdentifierURI="https://orcid.org/0000-0001-0002-0003">0000-0001-0002-0003</jpcoar:nameIdentifier>
+<jpcoar:nameIdentifier
+    nameIdentifierScheme="ORCID"
+    nameIdentifierURI="https://orcid.org/0000-0001-0002-0003">0000-0001-0002-0003</jpcoar:nameIdentifier>
 ```
 
 ## <a name="nameIdentifierScheme_obsolete">名称識別子の記述スキームに非推奨の値が記述されています</a> [_nameIdentifierScheme_obsolete_]
@@ -192,14 +194,12 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
   * `GRID` → `ROR`へ統合
   * `kakenhi` → `ROR`を利用
 
-## <a name="degreeGrantor_nameIdentifierScheme_no_kakenhi"></a>
-
 ## <a name="nameIdentifier_mismatch">名称識別子の値の形式に誤りがあります</a> [_nameIdentifier_mismatch_]
 
 [作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の値が所定の様式を満たしていません。
 
 たとえば、`e-Rad_Researcher`は8桁の数字列、`ORCID`は16桁の数値列（含むチェック）をハイフン文字で連結した値などといった形式を満たす必要があります。
-余分な空白が付いていないかなども含めて、正確に文字列の形式を確認する必要があります。
+余分な空白が付いていないかなども含めて、正確に文字列の形式を確認してください。
 
 ## <a name="nameIdentifierURI_mismatch">名称識別子のURIの形式に誤りがあります</a> [_nameIdentifierURI_mismatch_]
 
@@ -212,9 +212,9 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 個人名称を記述する [jpcoar:creatorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.2)（作成者姓名）、[jpcoar:contributorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.2)（寄与者姓名）、[jpcoar:rightsHolderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.2)（権利者名）などの要素の値においては、姓名を区別するため、姓と名を `, `（半角カンマ＋半角スペース）で区切ることが推奨されています。
 この要件を満たしていないためにでる警告です。
 
-なお、個人名と機関名称とを区別する属性 `nameType="Organizational"` が指定されている場合は、この警告は表示しませんが、それ以外の団体名に対しても警告が表示される場合があります。
+なお、機関名称を示す属性値 `nameType="Organizational"` が指定されている場合は、この警告は表示しませんが、そうした指定をしていない団体名に対してもこの警告が表示される場合がありますが、その場合は単に無視して構いません。
 
-## <a name="yomi_not_needed">姓・名の要素にヨミの情報が記述されています</a> [_yomi_not_needed_]
+## <a name="yomi_not_needed">姓・名の各要素にヨミの情報が記述されています</a> [_yomi_not_needed_]
 
 著者や訳者の姓と名を記載する要素 `jpcoar:familyName` および `jpcoar:givenName` 要素において、カナもしくはローマ字によるヨミ情報が記述されている場合にでる警告です。
 
@@ -222,7 +222,7 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 
 ## <a name="contributor_type_not_found">寄与者の種類が記述されていません</a> [_contributor_type_not_found_]
 
-寄与者を表現する `jpcoar:contributor`要素の属性 `contributorType` が記載されていないことに関する警告です。
+寄与者を表現する [`jpcoar:contributor`](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4) 要素の属性 `contributorType` が記載されていないことに関する警告です。
 
 この属性には、寄与者の種類を示す適切な値を統制語のなかから選択する（もし適切なものが無ければ`Other`を記述する）ことが推奨されています。
 
