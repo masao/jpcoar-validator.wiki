@@ -41,6 +41,10 @@ XMLデータが正しく出力されているか確認してください。
 <jpcoar:jpcoar xmlns:jpcoar="https://github.com/JPCOAR/schema/blob/master/2.0/"
 ...
 ```
+## <a name="jpcoar_element_not_found">jpcoar要素がみあたりません</a> [_jpcoar_element_not_found_]
+
+トップ要素`<jpcoar:jpcoar>`が見当たりません。
+JPCOARスキーマに対応したメタデータを入力していることを確認してください。
 
 ## <a name="positiveInteger">整数型の値を入れるべき要素内容に整数値以外が含まれます</a> [_positiveInteger_]
 
