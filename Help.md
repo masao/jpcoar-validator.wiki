@@ -200,14 +200,14 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 
 ## <a name="nameIdentifier_mismatch">名称識別子の値の形式に誤りがあります</a> [_nameIdentifier_mismatch_]
 
-[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の値が所定の様式を満たしていません。
+[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、[学位授与機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の値が所定の様式を満たしていません。
 
 たとえば、`e-Rad_Researcher`は8桁の数字列、`ORCID`は16桁の数値列（含むチェック）をハイフン文字で連結した値などといった形式を満たす必要があります。
 余分な空白が付いていないかなども含めて、正確に文字列の形式を確認してください。
 
 ## <a name="nameIdentifierURI_mismatch">名称識別子のURIの形式に誤りがあります</a> [_nameIdentifierURI_mismatch_]
 
-[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、(https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の属性 `nameIdentifierURI` に記述された値が所定の形式を満たしていません。
+[作成者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.1)、[所属機関識別子（作成者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.6-.1)、[寄与者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.1)、[所属機関識別子（寄与者）](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.6-.1)、[権利者識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.1)、[学位授与機関識別子](https://schema.irdb.nii.ac.jp/ja/schema/2.0/34-.1)などで使われている`jpcoar:nameIdentifier`要素の属性 `nameIdentifierURI` に記述された値が所定の形式を満たしていません。
 
 たとえば、`ORCID`識別子の場合は https://orcid.org/ に続けて16桁の英数字列をハイフンでつないだURI、`ISNI`識別子の場合は https://isni.org/isni/ に続けて16桁の英数字列をくわえたURIを指定するなど、所定の形式になっているか確認してください。
 
