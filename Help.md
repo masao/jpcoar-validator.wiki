@@ -265,6 +265,14 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 
 アクセス権を表現する `dcterms:accessRights` 要素の値が `embargoed access` である場合には、[datacite:date](https://schema.irdb.nii.ac.jp/ja/schema/2.0/12)（日付）要素に属性値 `dateType="Available"` （利用開始日）を指定した日付を記述する必要があります。
 
+## <a name="rights_resource_uri_missing">Creative Commonsライセンスが指定されているにもかかわらず、URIが指定されていません</a> [_rights_resource_uri_missing_]
+
+権利情報を表現する [dc:rights](https://schema.irdb.nii.ac.jp/ja/schema/2.0/6)要素において、Creative Commonsライセンスが指定・記述されていますが、該当するライセンス情報を指定するURIが記入されていません。
+
+ライセンス情報がURIをもつ場合、rdf:resourceにHTTP URI形式で記入し、再利用の条件を明示することを推奨されています。
+
+たとえば「Creative Commons Attribution 4.0 International」の場合 https://creativecommons.org/licenses/by/4.0/deed.en といったURI指定ができます。
+
 ## <a name="publisher_name_not_found">出版者情報が記載されているにもかかわらず、出版者名が記述されていません</a> [_publisher_name_not_found_]
 
 出版者情報を表現する [jpcoar:publisher](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11)（出版者情報）要素があるにも関わらず、[jpcoar:publisherName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/11-.1)（出版者名）要素が存在しない場合にでる警告です。
