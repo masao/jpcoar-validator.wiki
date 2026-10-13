@@ -389,7 +389,7 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 
 `eng` や `jpn` といった3桁英数字以外での記述がされている場合に、この警告が表示されます。
 
-## <a name="objectype_not_found">本文URLの種類を示すobjectTypeが記述されていません</a> [_objectype_not_found_]
+## <a name="objecttype_not_found"></a><a name="objectype_not_found">本文URLの種類を示すobjectTypeが記述されていません</a> [_objecttype_not_found_]
 
 [jpcoar:URI](https://schema.irdb.nii.ac.jp/ja/schema/2.0/43-.1)（本文URI）を記述する際は、その本文の種類を示す属性`objectType`をあわせて記述することが推奨されています。
 
