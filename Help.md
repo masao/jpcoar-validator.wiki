@@ -216,7 +216,7 @@ URI表記は `nameIdentifierURI` 属性に出力することが予定されて�
 個人名称を記述する [jpcoar:creatorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/3-.2)（作成者姓名）、[jpcoar:contributorName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/4-.2)（寄与者姓名）、[jpcoar:rightsHolderName](https://schema.irdb.nii.ac.jp/ja/schema/2.0/7-.2)（権利者名）などの要素の値においては、姓名を区別するため、姓と名を `, `（半角カンマ＋半角スペース）で区切ることが推奨されています。
 この要件を満たしていないためにでる警告です。
 
-なお、機関名称を示す属性値 `nameType="Organizational"` が指定されている場合は、この警告は表示しませんが、そうした指定をしていない団体名に対してもこの警告が表示される場合がありますが、その場合は単に無視して構いません。
+なお、機関名称を示す属性値 `nameType="Organizational"` が指定されている場合は、この警告は表示しませんが、そうした指定をしていない団体名に対してはこの警告が表示される場合があります。その場合は可能であれば、機関名称を示す属性値 `nameType="Organizational"` を指定するようにしましょう。
 
 ## <a name="yomi_not_needed">姓・名の各要素にヨミの情報が記述されています</a> [_yomi_not_needed_]
 
